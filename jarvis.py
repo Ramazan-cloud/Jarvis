@@ -35,10 +35,24 @@ SYSTEM = ("Ты Джарвис, голосовой помощник. Отвеч�
           "Если не знаешь ответа, так и скажи.")
 
 
+MEMORY_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "jarvis_memory.json")
+try:
+    with open(MEMORY_FILE, encoding="utf-8") as file:
+        FACTS = json.load(file)
+except (OSError, ValueError):
+    FACTS = []
+
+
+def save_memory():
+    with open(MEMORY_FILE, "w", encoding="utf-8") as file:
+        json.dump(FACTS, file, ensure_ascii=False)
+
+
 def ask(question):
     message = {"role": "user", "content": question}
     body = {"model": MODEL, "stream": False, "think": False,
-            "messages": [{"role": "system", "content": SYSTEM}, *HISTORY, message]}
+            "messages": [{"role": "system", "content": SYSTEM + " Хозяин просил запомнить: " + "; ".join(FACTS)},
+                         *HISTORY, message]}
     request = urllib.request.Request("http://127.0.0.1:11434/api/chat", json.dumps(body).encode(),
                                      {"Content-Type": "application/json"})
     try:
@@ -99,6 +113,18 @@ def system(action):
 def run(text):
     """Выполняет только команды из этого списка."""
     t = text.lower().replace("ё", "е").strip(" .!?,")
+    m = re.match(r"\s*запомни[\s,:]+(?:что\s+)?(.+)", text, re.I)
+    if m:
+        FACTS.append(m[1])
+        save_memory()
+        return "Запомнил, сэр"
+    if t == "что ты помнишь":
+        return "; ".join(FACTS) or "Пока ничего, сэр"
+    if t in ("забудь все", "очисти память"):
+        FACTS.clear()
+        HISTORY.clear()
+        save_memory()
+        return "Память очищена, сэр"
     sites = {"ютуб": "https://youtube.com", "youtube": "https://youtube.com",
              "роблокс": "https://roblox.com", "roblox": "https://roblox.com",
              "гугл": "https://google.com"}

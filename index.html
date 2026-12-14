@@ -2,63 +2,60 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Джарвис Плюс — голосовой помощник для компьютера</title>
 <meta name="description" content="Джарвис Плюс: бесплатный голосовой помощник для Windows, Mac и Linux. Инструкция и скачивание.">
-<meta name="claude:search" content="Инструкция на русском по голосовому помощнику Джарвис Плюс для Windows. Объясняет установку, запуск, голосовые команды и решение частых проблем.">
 <style>
-:root{color-scheme:light;--bg:#eef6fb;--card:#fff;--text:#0a2233;--line:#14628c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a2233;--card:#0f3450;--text:#e6f6ff;--line:#5fd4ff}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0a2233;--card:#0f3450;--text:#e6f6ff;--line:#5fd4ff}
-body{margin:0;background:var(--bg);color:var(--text);font:18px/1.6 Georgia,"Times New Roman",serif}
-main{max-width:640px;margin:auto;padding:32px 18px}
-h1{font-weight:700;font-size:2.4rem;line-height:1.2;margin:0 0 8px}
-h2{font-size:1.25rem;margin:36px 0 10px;border-bottom:1px solid var(--line)}
-li{margin:6px 0}
-code{background:var(--card);padding:2px 6px;overflow-wrap:anywhere}
-details{background:var(--card);padding:10px 14px;margin:8px 0}
-summary{cursor:pointer}
+body{margin:0;background:#071a28;color:#eaf7ff;font:18px/1.6 "Segoe UI",system-ui,sans-serif}
+section{padding:28px 4vw}
+.page{display:grid;grid-template-columns:minmax(0,1fr) 260px;min-height:100vh}
+aside{background:#0f3450;padding:28px 22px;border-left:4px solid #ffc857}
+aside div{position:sticky;top:28px}
+@media (max-width:700px){.page{grid-template-columns:1fr}aside{border-left:0;border-top:4px solid #ffc857}}
+header{background:radial-gradient(circle at 50% 100%,#14628c,#071a28 70%);text-align:center;padding:48px 20px 0}
+h1{font-size:clamp(2.6rem,9vw,5rem);line-height:1.1;margin:0 0 12px}
+h2{font-size:1.8rem;margin:0 0 12px}
+.btn{display:inline-block;background:#ffc857;color:#071a28;padding:14px 30px;border-radius:40px;font-weight:700;text-decoration:none}
+svg{display:block;width:100%;max-width:640px;margin:24px auto 0;height:auto}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px}
+.row b{display:block;font-size:1.3rem;color:#ffc857}
+code{background:#0f3450;padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
+<div class="page">
 <main>
+<header>
 <h1>Джарвис Плюс</h1>
-<p>Это мой голосовой помощник для компьютера. Говоришь «Джарвис», и он открывает программы или отвечает на вопрос. Ниже написано, как его запустить.</p>
-
-<p><a href="jarvis.py" download style="color:var(--line)">Скачать jarvis.py</a></p>
-
-<h2>Установка (один раз)</h2>
+<p>Скажи «Джарвис», и компьютер ответит.</p>
+<a class="btn" href="jarvis.py" download>Скачать jarvis.py</a>
+<svg viewBox="0 0 640 300" role="img" aria-label="Ноутбук со звуковой волной на экране">
+<rect x="110" y="20" width="420" height="250" rx="16" fill="#0f3450" stroke="#5fd4ff" stroke-width="6"/>
+<g stroke="#5fd4ff" stroke-width="12" stroke-linecap="round"><path d="M180 135v20M215 115v60M250 85v120M285 120v50M320 60v170M355 105v80M390 80v130M425 120v50M460 135v20"/></g>
+<path d="M50 270h540l-24 24H74z" fill="#5fd4ff"/>
+</svg>
+</header>
+<section class="row">
+<p><b>Слушает</b>Отзывается «Да, сэр» и ждёт команду.</p>
+<p><b>Управляет</b>Открывает браузеры и программы, меняет громкость. Перед действием спрашивает разрешение.</p>
+<p><b>Помнит</b>Скажи «запомни», и он сохранит это на твоём компьютере.</p>
+</section>
+<section>
+<h2>Как запустить</h2>
 <ol>
-<li>Установите Python с сайта python.org и отметьте «Add Python to PATH».</li>
-<li>Установите Ollama с сайта ollama.com.</li>
-<li>В командной строке введите <code>ollama pull gemma4:e2b</code>.</li>
-<li>Скачайте файл <code>jarvis.py</code>.</li>
+<li>Установи Python с python.org (на Windows отметь «Add Python to PATH»).</li>
+<li>Установи Ollama с ollama.com.</li>
+<li>В командной строке введи <code>ollama pull gemma4:e2b</code>.</li>
+<li>Запусти Ollama, потом <code>jarvis.py</code>.</li>
+<li>В Chrome или Edge нажми «Начать слушать» и разреши микрофон.</li>
 </ol>
-
-<h2>Запуск</h2>
-<ol>
-<li>Запустите Ollama.</li>
-<li>Дважды щёлкните <code>jarvis.py</code> и не закрывайте его окно.</li>
-<li>В Chrome или Edge откроется <code>http://127.0.0.1:8765</code>. Нажмите «Начать слушать» и разрешите микрофон.</li>
-</ol>
-
-<h2>Что сказать</h2>
-<p>Начинайте каждую фразу со слова «Джарвис».</p>
-<ul>
-<li>«Открой Яндекс», «Открой хром», «Открой эдж»</li>
-<li>«Открой ютуб», «Открой роблокс»</li>
-<li>«Открой блокнот», «Открой калькулятор»</li>
-<li>«Найди карты для Roblox»</li>
-<li>«Сделай громче», «Сделай тише», «Пауза»</li>
-<li>«Который час», «Заблокируй компьютер»</li>
-<li>Любой вопрос, например «Почему небо голубое?»</li>
-</ul>
-
-<h2>Если не работает</h2>
-<details><summary>Он меня не слышит</summary><p>Проверьте микрофон и интернет, разрешите доступ в браузере и откройте страницу в Chrome или Edge.</p></details>
-<details><summary>Нейросеть не отвечает</summary><p>Запустите Ollama и проверьте, что модель скачалась.</p></details>
-<details><summary>Ответы очень долгие</summary><p>Первый ответ всегда медленнее. На слабом компьютере нейросеть работает долго.</p></details>
-<details><summary>Страница не открывается</summary><p>Окно <code>jarvis.py</code> должно быть открыто. Ссылка 127.0.0.1 работает только на вашем компьютере.</p></details>
+</section>
 </main>
+<aside><div>
+<h2>Джарвис Плюс</h2>
+<p>Поддержи проект и получи версию Плюс.</p>
+<a class="btn" href="#" onclick="alert('Оплата пока не подключена.');return false">Купить Плюс</a>
+</div></aside>
+</div>
 </body>
 </html>
